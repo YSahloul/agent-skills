@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{PROPERTY_ADDRESS}} | Listing Proposal</title>
+  <style>
+    :root { --ink:#101418; --cream:#f6f1e8; --gold:#caa66a; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--ink); color:white; font-family:Arial,sans-serif; }
+    .slide { min-height:100vh; position:relative; overflow:hidden; padding:64px 72px; display:flex; flex-direction:column; justify-content:center; }
+    .eyebrow { font-size:14px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+    .rule { width:80px; height:2px; background:var(--gold); margin:18px 0 30px; }
+    h1,h2 { font-family:Georgia,serif; font-weight:400; margin:0; line-height:1.06; }
+    h1 { font-size:64px; max-width:760px; }
+    h2 { font-size:50px; max-width:820px; }
+    p { font-size:20px; line-height:1.5; max-width:720px; }
+    .hero { background:linear-gradient(90deg,rgba(3,7,10,.88),rgba(3,7,10,.56) 48%,rgba(3,7,10,.08) 80%),url('{{HERO_URL}}') center/cover; }
+    .hero .byline { margin-top:38px; font-size:18px; }
+    .hero .client { position:absolute; right:72px; top:64px; text-align:right; font-size:14px; line-height:1.6; }
+    .goals,.close { background:var(--cream); color:var(--ink); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:48px; }
+    .card { padding:28px; border:1px solid rgba(16,20,24,.18); background:white; min-height:180px; }
+    .card b { display:block; color:#9b7440; font-size:14px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:16px; }
+    .card span { font-family:Georgia,serif; font-size:28px; line-height:1.25; }
+    .property { min-height:100vh; display:grid; grid-template-columns:1.15fr .85fr; background:#080b0e; }
+    .property-copy { padding:72px; display:flex; flex-direction:column; justify-content:center; }
+    .property-images { display:grid; grid-template-rows:1fr 1fr; }
+    .property-images img { width:100%; height:50vh; object-fit:cover; }
+    .strategy { background:#11171c; }
+    .strategy .card { background:#192127; color:white; border-color:#354047; }
+    .strategy .card span { font-size:23px; }
+    .launch { background:linear-gradient(90deg,rgba(5,8,10,.94),rgba(5,8,10,.56)),url('{{AERIAL_URL}}') center/cover; }
+    .timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:42px; max-width:1050px; }
+    .step { border-top:2px solid var(--gold); padding-top:18px; }
+    .step strong { display:block; font-size:22px; margin-bottom:10px; }
+    .step p { font-size:16px; color:#e0e2e3; }
+    .close { align-items:center; text-align:center; justify-content:flex-start; padding-top:84px; }
+    .signature { margin-top:44px; font-size:18px; line-height:1.7; }
+    .signature strong { font-family:Georgia,serif; font-size:28px; font-weight:400; }
+  </style>
+</head>
+<body>
+  <section class="slide hero">
+    <div class="client">PREPARED FOR<br><strong>{{SELLER_NAMES}}</strong></div>
+    <div class="eyebrow">Private listing consultation</div><div class="rule"></div>
+    <h1>{{PROPERTY_ADDRESS}}</h1>
+    <p>A seller-first strategy for positioning, pricing, and bringing your home to market.</p>
+    <div class="byline">Presented by <strong>{{AGENT_NAME}}</strong><br>{{BROKERAGE}} · {{MARKET}}</div>
+  </section>
+
+  <section class="slide goals">
+    <div class="eyebrow">Where we begin</div><div class="rule"></div>
+    <h2>Your goals shape the strategy.</h2>
+    <p>Before discussing price, start with the decisions that matter most to the sellers.</p>
+    <div class="cards">
+      <div class="card"><b>Timing</b><span>When would you ideally like to move?</span></div>
+      <div class="card"><b>Priorities</b><span>What matters most: timing, price, or certainty?</span></div>
+      <div class="card"><b>Outcome</b><span>What would make this feel like a successful sale?</span></div>
+    </div>
+  </section>
+
+  <section class="property">
+    <div class="property-copy">
+      <div class="eyebrow">The property story</div><div class="rule"></div>
+      <h2>{{PROPERTY_STORY_HEADLINE}}</h2>
+      <p>{{PROPERTY_STORY_BODY}}</p>
+    </div>
+    <div class="property-images">
+      <img src="{{INTERIOR_ONE_URL}}" alt="Property interior">
+      <img src="{{INTERIOR_TWO_URL}}" alt="Property interior">
+    </div>
+  </section>
+
+  <section class="slide strategy">
+    <div class="eyebrow">Pricing with evidence</div><div class="rule"></div>
+    <h2>A recommendation—not a guess.</h2>
+    <p>Compare the homes buyers accepted, the competition they see today, and the trade-offs behind each pricing path.</p>
+    <div class="cards">
+      <div class="card"><b>Sold</b><span>Closest comparable sales and why each one belongs.</span></div>
+      <div class="card"><b>Active</b><span>The listings buyers will compare against this home now.</span></div>
+      <div class="card"><b>Scenarios</b><span>Pricing options tied to timing, leverage, and net proceeds.</span></div>
+    </div>
+  </section>
+
+  <section class="slide launch">
+    <div class="eyebrow">The marketing rollout</div><div class="rule"></div>
+    <h2>Exposure is a sequence, not a single post.</h2>
+    <div class="timeline">
+      <div class="step"><strong>Prepare</strong><p>Presentation, photography, property copy, pricing alignment, and launch calendar.</p></div>
+      <div class="step"><strong>Launch</strong><p>MLS, major portals, agent outreach, social distribution, and buyer follow-up.</p></div>
+      <div class="step"><strong>Manage</strong><p>Showing feedback, market response, weekly reporting, and informed adjustments.</p></div>
+    </div>
+  </section>
+
+  <section class="slide close">
+    <div class="eyebrow">Next step</div><div class="rule"></div>
+    <h2>Clear advice, a defined process, and a strategy built around your goals.</h2>
+    <div class="signature"><strong>{{AGENT_NAME}}</strong><br>{{BROKERAGE}} · {{MARKET}}</div>
+  </section>
+</body>
+</html>

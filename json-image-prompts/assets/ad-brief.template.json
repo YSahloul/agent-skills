@@ -1,0 +1,46 @@
+{
+  "task": "create a paid-social automotive aftermarket advertisement",
+  "inputs": [],
+  "product_lock": [
+    "{{wheel_lock}}",
+    "{{suspension_lock}}",
+    "two steering stabilizers mounted on the front tie rod",
+    "realistic lift geometry, tire contact and wheel-well clearance",
+    "no extra wheels, shocks or stabilizers anywhere in the frame"
+  ],
+  "scene": {
+    "foreground": "{{foreground}}",
+    "midground": "{{vehicle}}, {{pose}}, front wheels turned toward camera",
+    "background": "{{background}}"
+  },
+  "camera": {
+    "shot": "{{shot}}",
+    "lens": "{{lens}}",
+    "aperture": "{{aperture}}",
+    "focus": "truck, wheels and suspension tack sharp",
+    "framing": "{{framing}}"
+  },
+  "lighting": {
+    "key": "{{key_light}}",
+    "rim": "bright rim on the roofline and tire tread",
+    "fill": "cool sky bounce in the shadows",
+    "color_temperature": "warm key, cool fill"
+  },
+  "style": {
+    "look": "real commercial automotive photography, aftermarket suspension campaign feel",
+    "grade": "rich contrast, warm highlights, clean blacks",
+    "realism": "real metal reflections, dust on lower panels, tread texture, no CGI sheen"
+  },
+  "typography": {
+    "headline": {"text": "{{headline}}", "placement": "{{headline_placement}}", "font": "heavy condensed sans-serif, all caps, white"},
+    "logo": {"text": "{{brand}}", "placement": "small, bottom-right corner", "size": "under 8% of frame width"},
+    "max_words": 3
+  },
+  "constraints": [
+    "full-bleed photo, no color-block header bar",
+    "no extra text, watermarks or invented logos",
+    "exact headline spelling, no added words",
+    "no floating, duplicated, warped or overlapping wheels",
+    "no pasted-on or edited-in looking shocks"
+  ]
+}
