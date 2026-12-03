@@ -27,16 +27,18 @@ If the user provides URLs and context is available, proceed without asking.
 
 ## Tool Stack Selection
 
-This skill supports two data source stacks. Check which MCPs are active before starting and select accordingly.
+Scraping always uses the same tools; only the SEO source varies. Check which MCPs are active before starting.
 
-| Stack | Scraping | SEO & Market Data | When to use |
-|---|---|---|---|
-| **Primary** | Firecrawl MCP | DataForSEO MCP | When both are connected; adds site mapping and structured extraction |
-| **Alternative** | WebFetch (built-in) | Whatever SEO data source is connected: Ahrefs or Semrush MCP, Ubersuggest MCP, or similar | When Firecrawl or DataForSEO are unavailable |
+| Job | Tool | When |
+|---|---|---|
+| Search the web | `web_search` | Finding review pages, press, funding news, pages on their site |
+| Fetch a page | `read` (URL) | Default for every page, including `sitemap.xml` for mapping the site |
+| Fetch a blocked page | Scraper MCP (`mcp__scraper_execute` → `POST /v1/scrape`) | Only when `read` returns empty, an error/CAPTCHA/bot-challenge page, or JS placeholders |
+| SEO & market data | DataForSEO MCP (primary), else Ahrefs/Semrush/Ubersuggest MCP | When connected |
 
-If neither Firecrawl nor DataForSEO is available but another SEO data source is, use the alternative stack; most cover the core profile fields. If no SEO data source is available, mark those metrics unavailable (never estimate them) and proceed with qualitative observations only.
+If no SEO data source is available, mark those metrics unavailable (never estimate them) and proceed with qualitative observations only.
 
-For full tool documentation, execution order, and error handling for both stacks, see [references/tool-reference.md](references/tool-reference.md).
+For full tool documentation, execution order, and error handling, see [references/tool-reference.md](references/tool-reference.md).
 
 ---
 
@@ -88,7 +90,7 @@ Rules:
 
 - `<competitor-slug>` is lowercase, hyphenated (e.g. `responsehub`, `safe-base`)
 - `<YYYY-MM-DD>` is the date the data was pulled — supports re-running and diffing snapshots over time
-- Save each Firecrawl scrape as raw markdown to `scrapes/<page-name>.md`
+- Save each scraped page as raw markdown to `scrapes/<page-name>.md`
 - Save each DataForSEO response as raw JSON to `seo/<endpoint-name>.json`
 - Save each review source to `reviews/<source>.md` (cleaned text) or `.json` (raw)
 - Always create the date folder fresh on a new run; never overwrite a prior date's data
@@ -99,18 +101,19 @@ The synthesized profile (`<competitor-slug>.md`) should reference the raw data f
 
 ## Research Process
 
-### Phase 1: Site Scraping (Firecrawl or WebFetch)
+### Phase 1: Site Scraping (web_search, read, scraper MCP)
 
 For each competitor URL, scrape key pages to extract positioning, features, pricing, and messaging.
 
-**If Firecrawl is unavailable**, use WebFetch in place of all Firecrawl calls. Skip the site-mapping step and instead probe common page paths manually (see [references/tool-reference.md](references/tool-reference.md) — Alternative Stack section). Fetch the homepage first; its navigation links usually reveal the actual paths for pricing, features, and about pages.
+**Escalation rule**: fetch every page with `read` first. Only when `read` returns empty content, an error/"access denied"/CAPTCHA page, or JavaScript placeholders (blank prices, "0" counters), re-fetch that page through the scraper MCP (`POST /v1/scrape`, see [references/tool-reference.md](references/tool-reference.md)). Don't use the scraper for pages `read` handles.
 
 #### Step 1: Map the site
 
-Use **Firecrawl Map** to discover the competitor's site structure and identify key pages:
+Discover the competitor's key pages:
 
 ```
-firecrawl_map → competitor URL
+read → https://[domain]/sitemap.xml   (or the sitemap named in /robots.txt)
+no sitemap → read homepage, follow nav links, probe common paths
 ```
 
 From the map, identify and prioritize these page types:
@@ -125,10 +128,10 @@ From the map, identify and prioritize these page types:
 
 #### Step 2: Scrape key pages
 
-Use **Firecrawl Scrape** on each identified page:
+Fetch each identified page with `read` (blocked → scraper MCP):
 
 ```
-firecrawl_scrape → each key page URL
+read → each key page URL
 ```
 
 Save each result to `competitor-profiles/raw/<competitor-slug>/<YYYY-MM-DD>/scrapes/<page-name>.md` before extracting fields.
@@ -147,7 +150,7 @@ Extract from each page:
 
 #### Step 3: Scrape competitor reviews (optional but high-value)
 
-Use **Firecrawl Scrape** or **Firecrawl Search** to find:
+Use `web_search` to find these pages, then fetch them with `read` (review sites often block plain fetches — escalate to the scraper MCP):
 - G2 reviews page for the competitor
 - Capterra reviews page
 - Product Hunt launch page
@@ -159,7 +162,7 @@ Save each scraped review page to `competitor-profiles/raw/<competitor-slug>/<YYY
 
 ### Phase 2: SEO & Market Data (DataForSEO or Ubersuggest)
 
-Use DataForSEO MCP tools to gather quantitative competitive intelligence. **If DataForSEO is unavailable**, use whichever SEO data source is connected (Ahrefs or Semrush MCP, Ubersuggest MCP, or similar). Most cover domain traffic, keyword rankings, backlinks, referring domains, top pages, and organic competitors. [references/tool-reference.md](references/tool-reference.md) maps the Ubersuggest tools as a worked example. Save each raw response as JSON to `competitor-profiles/raw/<competitor-slug>/<YYYY-MM-DD>/seo/<endpoint-name>.json` before parsing it into the profile. For the full list of MCP tools used in this skill (Firecrawl + DataForSEO) and example calls, see [references/tool-reference.md](references/tool-reference.md).
+Use DataForSEO MCP tools to gather quantitative competitive intelligence. **If DataForSEO is unavailable**, use whichever SEO data source is connected (Ahrefs or Semrush MCP, Ubersuggest MCP, or similar). Most cover domain traffic, keyword rankings, backlinks, referring domains, top pages, and organic competitors. [references/tool-reference.md](references/tool-reference.md) maps the Ubersuggest tools as a worked example. Save each raw response as JSON to `competitor-profiles/raw/<competitor-slug>/<YYYY-MM-DD>/seo/<endpoint-name>.json` before parsing it into the profile. For the full list of tools used in this skill (scraping + DataForSEO) and example calls, see [references/tool-reference.md](references/tool-reference.md).
 
 #### Domain Authority & Backlinks
 
